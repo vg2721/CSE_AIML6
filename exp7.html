@@ -1,40 +1,34 @@
-
-<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>Navigation Menu</title>
-    
-
-    <style>
-        ul {
-            list-style-type: none;
-            background-color: #333;
-            overflow: hidden;
-            padding: 0; 
-            margin: 0;
-        }
-
-        li {
-            float: left;
-        }
-
-        li a {
-            display: block;
-            color: white;
-            text-decoration: none;
-            padding: 12px 20px;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Navigation</title>
+    <link rel="stylesheet" href="exp7.css">
 </head>
+
 <body>
 
-    <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Courses</a></li>
-        <li><a href="#">Contact</a></li>
-    </ul>
+    <div class="container">
+        <header class="header">
+            My <span class="highlight">Website</span> Navigation
+        </header>
+
+        <nav class="nav-row primary-nav">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </nav>
+
+        <nav class="nav-row secondary-nav">
+            <a href="#">Dashboard</a>
+            <a href="#">Profile</a>
+            <a href="#">Messages</a>
+            <a href="#">Logout</a>
+        </nav>
+    </div>
 
 </body>
+
 </html>
