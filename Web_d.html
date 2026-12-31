@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunday Goods — Everyday essentials</title>
+  <style>
+    /* Colors, typography, and shared layout */
+    :root {
+      --paper: #faf7ef;
+      --ink: #272e24;
+      --green: #283e30;
+      --muted: #555c50;
+      --line: #dcdcd0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #855622;
+      outline-offset: 5px;
+    }
+
+    .wrap {
+      width: min(1120px, 92%);
+      margin-inline: auto;
+    }
+
+    .note {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: .45rem 1rem;
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 1.2rem;
+    }
+
+    .brand {
+      font: bold 1.4rem Georgia, serif;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: clamp(1rem, 4vw, 2rem);
+    }
+
+    nav a {
+      font-size: .9rem;
+      text-underline-offset: .25em;
+    }
+
+    .label {
+      font-size: .75rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Hero and collection */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      border-radius: 1.15rem;
+      overflow: hidden;
+      background: #e8ecde;
+    }
+
+    .hero-copy {
+      padding: clamp(2rem, 6vw, 5rem);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      letter-spacing: -.055em;
+      margin: .55rem 0 1rem;
+    }
+
+    .intro {
+      max-width: 33ch;
+      color: var(--muted);
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 1.45rem;
+      border-radius: 2rem;
+      padding: .72rem 1.2rem;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: .9rem;
+    }
+
+    .button:hover {
+      background: #405b43;
+    }
+
+    .collection {
+      padding-block: 3rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      margin: .35rem 0 1.25rem;
+      letter-spacing: -.04em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #fffdf8;
+    }
+
+    .card-copy {
+      padding: 1.15rem;
+    }
+
+    .product-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .35rem 1rem;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+    }
+
+    .price {
+      font-weight: 700;
+    }
+
+    .description,
+    details p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .description {
+      margin: .4rem 0 .75rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    details p {
+      margin-top: .4rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-block: 1.6rem 2.2rem;
+    }
+
+    footer p {
+      margin-top: .3rem;
+      color: var(--muted);
+    }
+
+    /* Product illustrations are drawn entirely with CSS. */
+    .art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      min-height: 190px;
+      overflow: hidden;
+    }
+
+    .art::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      bottom: 16%;
+      width: 42%;
+      height: 12%;
+      border-radius: 50%;
+      background: #30231940;
+      filter: blur(12px);
+    }
+
+    .hero-art {
+      background: radial-gradient(circle at 63% 22%, #eed9aa, transparent 58%), #c0a170;
+      min-height: 290px;
+    }
+
+    .clay {
+      background: #e7cab1;
+    }
+
+    .olive {
+      background: #dce1ca;
+    }
+
+    .sand {
+      background: #eae0c7;
+    }
+
+    .object {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .mug {
+      width: 87px;
+      height: 83px;
+      border-radius: 13% 13% 28% 28% / 10% 10% 21% 21%;
+      background: linear-gradient(110deg, #ba7450, #df9e76 43%, #a4593b);
+      color: #562c20;
+      font: italic .85rem Georgia, serif;
+      transform: rotate(-8deg);
+    }
+
+    .mug::before {
+      content: '';
+      position: absolute;
+      left: 88%;
+      top: 17%;
+      width: 34%;
+      height: 45%;
+      border: 8px solid #aa603e;
+      border-left: none;
+      border-radius: 0 55% 55% 0;
+      z-index: -1;
+    }
+
+    .mug::after {
+      content: '';
+      position: absolute;
+      top: -6%;
+      left: 0;
+      width: 100%;
+      height: 17%;
+      border-radius: 50%;
+      background: #75442e;
+      border: 3px solid #e7a884;
+      box-sizing: border-box;
+    }
+
+    .hero-art .mug {
+      width: clamp(110px, 21vw, 215px);
+      height: clamp(105px, 20vw, 205px);
+      font-size: clamp(1rem, 2.7vw, 2.3rem);
+    }
+
+    .hero-art .mug::before {
+      border-width: clamp(10px, 1.5vw, 18px);
+    }
+
+    .tote {
+      width: 101px;
+      height: 94px;
+      margin-top: 35px;
+      border-radius: 5% 5% 16% 16%;
+      background: linear-gradient(100deg, #67744d, #909e6d 53%, #63734e);
+      color: white;
+      font: italic .9rem Georgia, serif;
+      transform: rotate(7deg);
+    }
+
+    .tote::before {
+      content: '';
+      position: absolute;
+      left: 25%;
+      bottom: 95%;
+      width: 50%;
+      height: 41%;
+      border: 5px solid #6d7952;
+      border-bottom: 0;
+      border-radius: 50% 50% 0 0;
+      box-sizing: border-box;
+    }
+
+    .candle {
+      width: 79px;
+      height: 84px;
+      border-radius: 10% 10% 17% 17%;
+      background: linear-gradient(100deg, #835424, #ab7938 47%, #74461d);
+      transform: rotate(-5deg);
+    }
+
+    .candle::before {
+      content: '';
+      position: absolute;
+      top: -8%;
+      width: 100%;
+      height: 19%;
+      border-radius: 50%;
+      background: #f1dfb9;
+      box-shadow: inset 0 0 0 3px #926035;
+    }
+
+    .candle span {
+      background: #f7eddb;
+      color: #493b26;
+      width: 70%;
+      text-align: center;
+      padding-block: .4rem;
+      font: italic .72rem Georgia, serif;
+    }
+
+    @media (max-width: 650px) {
+
+      .hero,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        min-height: 220px;
+      }
+
+      .collection {
+        padding-block: 2.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header>
+    <p class="note">Goods for slower days</p>
+    <div class="wrap top">
+      <a class="brand" href="#top">Sunday Goods</a>
+      <nav aria-label="Main navigation"><a href="#shop">Shop</a><a href="#about">About</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="label">The everyday collection</p>
+        <h1 id="hero-title">Little comforts for everyday life.</h1>
+        <p class="intro">Start with a favorite mug, a tote you’ll actually reuse, or a candle for quiet evenings.</p>
+        <a class="button" href="#shop">Shop the collection &rarr;</a>
+      </div>
+      <div class="art hero-art" role="img" aria-label="Illustration of a terracotta mug">
+        <div class="object mug" aria-hidden="true">sunday</div>
+      </div>
+    </section>
+
+    <section class="collection" id="shop" aria-labelledby="shop-title">
+      <p class="label">The shop</p>
+      <h2 id="shop-title">Everyday favorites</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="art clay" role="img" aria-label="Illustration of a terracotta mug">
+            <div class="object mug" aria-hidden="true">sunday</div>
+          </div>
+          <div class="card-copy">
+            <div class="product-line">
+              <h3>The Sunday Mug</h3><span class="price">₹18</span>
+            </div>
+            <p class="description">A glazed mug for your morning coffee.</p>
+            <details>
+              <summary>Product details</summary>
+              <p>Terracotta-colored glazed ceramic. Holds 12 fl oz.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card">
+          <div class="art olive" role="img" aria-label="Illustration of an olive canvas tote">
+            <div class="object tote" aria-hidden="true">sunday</div>
+          </div>
+          <div class="card-copy">
+            <div class="product-line">
+              <h3>Market Tote</h3><span class="price">₹24</span>
+            </div>
+            <p class="description">A roomy canvas bag for market runs.</p>
+            <details>
+              <summary>Product details</summary>
+              <p>Olive cotton canvas with long shoulder straps.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card">
+          <div class="art sand" role="img" aria-label="Illustration of an amber candle jar">
+            <div class="object candle" aria-hidden="true"><span>cedar</span></div>
+          </div>
+          <div class="card-copy">
+            <div class="product-line">
+              <h3>Cedar Candle</h3><span class="price">₹28</span>
+            </div>
+            <p class="description">A warm, woodsy scent for quiet evenings.</p>
+            <details>
+              <summary>Product details</summary>
+              <p>8 oz of cedar-scented soy wax in an amber glass jar.</p>
+            </details>
+          </div>
+
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap" id="about">
+    <a class="brand" href="#top">Sunday Goods</a>
+    <p>A sample storefront for simple things you’ll reach for every day.</p>
+  </footer>
+  <script type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw=="
+    data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}'
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
